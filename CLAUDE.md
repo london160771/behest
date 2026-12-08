@@ -36,7 +36,8 @@ Created in Phase 0. Keep this list in sync with `package.json`.
 
 ```bash
 npm install          # install (root, workspaces if used)
-npm run dev          # web + api locally (vercel dev or vite + functions)
+npm run dev          # web (Vite, proxies /api to :3001)
+npm run dev:api      # API locally (memory store unless MONGODB_URI)
 npm test             # unit + integration tests (no network)
 npm run test:live    # live testnet checks (network)
 npm run lint         # zero warnings
