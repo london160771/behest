@@ -39,7 +39,8 @@ export default function SignTester() {
           <Icon name="shield" size={14} /> Run the check
         </button>
       </div>
-      {sign.result && <pre className="bh-code mt-3">{JSON.stringify(sign.result, null, 2)}</pre>}
+      {sign.result && <div className="small mt-3">Signed by <span className="font-monospace text-break">{sign.result.signer}</span></div>}
+      {sign.result && <pre className="bh-code mt-2">{JSON.stringify(sign.result, null, 2)}</pre>}
       {check.result && (
         <div className="bh-feed-line mt-3">
           <StatusChip status={check.result.code} /> <span className="small">{check.result.reason}</span>

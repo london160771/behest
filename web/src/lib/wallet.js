@@ -16,7 +16,8 @@ export async function connectAccount() {
   const wallet = await provider();
   const accounts = await wallet.requestAccounts();
   if (!accounts?.length) throw new Error('The wallet returned no account');
-  return accounts[0];
+  const selected = await wallet.getMostRecentlySelectedAccount();
+  return selected && accounts.includes(selected) ? selected : accounts[0];
 }
 
 export async function signText(account, text) {
