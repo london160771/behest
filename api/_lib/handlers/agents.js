@@ -31,7 +31,9 @@ export async function agentDetail({ request, params, deps }) {
     deps.store.listBehests(agent.agentToken),
   ]);
   const { agent: _agent, ...plumbingFacts } = plumbing;
-  return json(200, { agent, plumbing: plumbingFacts, anchoredHash, anchored: Boolean(mandate && anchoredHash === mandate.hash), mandate, keys, orders });
+  const anchored = Boolean(mandate && anchoredHash === mandate.hash);
+  const anchorPayload = mandate && !anchored ? await deps.registry.buildSetMandate(agent.tokenId, mandate.hash, agent.owner).catch(() => null) : null;
+  return json(200, { agent, plumbing: plumbingFacts, anchoredHash, anchored, anchorPayload, mandate, keys, orders });
 }
 
 export async function createKey({ request, params, deps }) {

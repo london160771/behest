@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { PageHead } from '../components/ui.jsx';
 
 const FLOW = ['MANDATE', 'BEHEST', 'CHECK', 'INJECTION BLOCKED', 'REVOKE / GO QUIET', 'RECEIPT'];
@@ -13,6 +14,11 @@ export default function Home() {
           </li>
         ))}
       </ol>
+      <div className="d-flex gap-2 mt-4">
+        <Link className="btn btn-primary" to="/app">
+          Open app
+        </Link>
+      </div>
     </>
   );
 }

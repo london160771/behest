@@ -1,7 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { Mark } from './ui.jsx';
 
-const NAV = [['/', 'Home']];
+const NAV = [
+  ['/', 'Home'],
+  ['/app', 'My agents'],
+];
 
 export default function Layout() {
   return (

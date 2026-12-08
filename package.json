@@ -19,6 +19,7 @@
     "dev:api": "node scripts/dev-api.js"
   },
   "dependencies": {
+    "@concordium/browser-wallet-api-helpers": "3.3.0",
     "@concordium/web-sdk": "12.1.0",
     "@noble/hashes": "1.8.2",
     "bootstrap": "5.3.9",
