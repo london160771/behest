@@ -160,7 +160,7 @@ The demo workspace for judges is exactly this flow, pre-run for agent #1996 with
 | FR-INB-001 | P0 | Agent inbox: signed orders queued per agent; agent pulls with its key | Agent A's key never returns agent B's orders |
 | FR-VER-001 | P0 | Public receipt verify by ID | Anyone can open `/verify/:id` and see decision, code, agent, mandate hash, receipt hash; owner identity never shown |
 | FR-CCD-001 | P0 | Read any agent live from testnet via the Concordium MCP server; agent #1996 is the reference | #1996 returns owner `3FvSBS…V1VZ`, status active; raw response saved in `evidence/` |
-| FR-CCD-002 | P0 | Plumbing check: is_active + check_badge + verify_agent_card (when a card is set) + current owner | Any failure or unreachable → BLOCK with `PLUMBING_FAILED` or `CHAIN_UNREACHABLE` |
+| FR-CCD-002 | P0 | Plumbing check: is_active + current owner, plus check_badge + verify_agent_card when a card is set (§16) | Any failure or unreachable → BLOCK with `PLUMBING_FAILED` or `CHAIN_UNREACHABLE` |
 | FR-MAN-001 | P0 | Mandate schema + canonical JSON + SHA-256 hash | Same mandate always gives the same hash; key order does not matter |
 | FR-MAN-002 | P0 | Owner signs the mandate in the Concordium Browser Wallet | Signature verifies against the owner account's on-chain keys |
 | FR-MAN-003 | P0 | Mandate hash written on-chain to agent metadata (`behest:mandate`), or fallback B | `get_metadata` returns the same hash; or fallback logged in §16 |
@@ -181,7 +181,7 @@ The demo workspace for judges is exactly this flow, pre-run for agent #1996 with
 
 Checks run in this exact order. First failure wins. Never reorder, skip or short-circuit.
 
-- **INV-1 Plumbing:** agent is active, badge/record check passes, current owner read from chain. Unreachable chain → `CHAIN_UNREACHABLE` (BLOCK).
+- **INV-1 Plumbing:** agent exists and is Active, badge + card checks pass when the agent has an `agent_uri` (§16), current owner read from chain. Unreachable chain → `CHAIN_UNREACHABLE` (BLOCK).
 - **INV-2 Signed:** instruction must carry a signature, else `NOT_A_BEHEST`.
 - **INV-3 Valid signature:** signature must verify for the exact canonical instruction bytes, else `BAD_SIGNATURE`.
 - **INV-4 Right signer:** signer account == current on-chain owner, else `WRONG_SIGNER`.
@@ -324,7 +324,15 @@ No extra MVP endpoints beyond this table.
 - **Option A (ideal):** all four pass.
 - **Option B (fallback for 4):** mandate stays off-chain, signed by the owner; the check verifies the signature against the on-chain owner. Logged and labelled.
 - **Fallback for 1:** Adesope widens the cloud environment's network access (manual step).
-- **Result:** [PENDING]
+- **Result (2026-12-08, `npm run gate0`, raw output in `evidence/gate0.json`): PASS for 1 (MCP), 2, 4 (builder), 5. Premise 3 proven in code in Phase 1 and live on the deployed server (see below).**
+  - **P1 MCP:** `tools/list` on `https://agent-registry-mcp.concordium.com/mcp` works from the cloud env with no `initialize` handshake; plain JSON-RPC over HTTPS. 41 tools listed.
+  - **P1 node gRPC:** `grpc.testnet.concordium.com:20000` is **not reachable from the cloud build env** (`ECONNRESET`; the session proxy does not carry gRPC/HTTP-2 or non-443 ports, so widening the allowlist does not help). The wallet-proxy REST API (`wallet-proxy.testnet.concordium.com`) is reachable but has no account-keys endpoint (`/v0/accInfo` → `Not found`). Decision: account keys are read with `@concordium/web-sdk` `ConcordiumGRPCNodeClient` on the server (Vercel functions can open the gRPC connection); `/api/health` reports node reachability; live signature checks run on the deployed server, not in the cloud env. No reads are faked.
+  - **P2:** `agent_of 1996` → owner `3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ`, status `Active`, token address `JyP9XjiAjs7LUwa5EUQRn`, no `agent_uri`. CIS-8004 testnet contract `12802,0`.
+  - **Evidence correcting INV-1 / FR-CCD-002:** `check_badge` on #1996 returns `badge_valid: false` with issue `no agent_uri set on chain`, and `verify_agent_card` returns `match: null`. A badge needs an Agent Card. So plumbing = agent exists + `Active` (from `agent_by_token_address` and `is_active`) + current owner; badge and card checks are required **only when the agent has an `agent_uri`**. Implemented in `core/plumbing.js`.
+  - **P3 (research):** `@concordium/web-sdk` 12.1.0 exports `verifyMessageSignature(message, signature, accountInfo)` and `signMessage(account, message, signer)`; the Browser Wallet `signMessage` returns the same `AccountTransactionSignature` shape (`{credIndex: {keyIndex: sigHex}}`). Proven with generated keys in Phase 1 tests.
+  - **P4:** `build_set_metadata` (unsigned payload only, never sent) for key `behest:mandate` returns `contract_address 12802,0`, `receive_name CIS-8004.setMetadata`, `parameter_hex`, `suggested_energy 30000`. The wallet sends it as an Update transaction. The value is the 32 raw bytes of the mandate SHA-256; `get_metadata` returns it as `value_hex`. Unset key → `null`.
+  - **P5:** `agents_by_owner` for the #1996 owner returns `[1996]` (indexer works on testnet). No fallback needed.
+  - **Observed risk:** the MCP server's upstream node returned `429 Too Many Requests` once during back-to-back test runs. Our client maps it to `CHAIN_UNREACHABLE` (fail closed, retryable). Keep chain calls per check minimal.
 
 **Resolved decisions — do not re-litigate:**
 
@@ -341,6 +349,10 @@ No extra MVP endpoints beyond this table.
 | 2026-12-08 | NEVER revoke agent #1996 on-chain | CIS-8004 revoke is permanent |
 | 2026-12-08 | Multi-user product: wallet = login, chain = ownership; #1996 is only the demo workspace | Adesope: "a proper multi-user product, not just for one user or judge" |
 | 2026-12-08 | Native agents only in this build; cross-chain agents → ROADMAP | Time; native covers the story |
+| 2026-12-08 | Badge/card checks only when the agent has an `agent_uri`; otherwise plumbing = exists + Active + owner | Gate 0: `check_badge` on #1996 → `badge_valid:false`, `no agent_uri set on chain` (evidence/gate0.json) |
+| 2026-12-08 | `agentToken` = the CIS-2 token address (e.g. `JyP9XjiAjs7LUwa5EUQRn`) | `agent_by_token_address` resolves it to token id + owner in one call |
+| 2026-12-08 | Account keys via gRPC node on the server; not testable from the cloud env | Gate 0: gRPC `ECONNRESET` through the session proxy; wallet-proxy has no keys endpoint |
+| 2026-12-08 | One root `package.json`, Vite root `web/`, Vercel functions in `api/`, tests with vitest | One install, one deploy |
 
 ---
 

@@ -44,7 +44,17 @@ Behest reuses parts of [AgentGate](https://github.com/london160771/agentgate) (w
 
 ## Run it locally
 
-[Filled in Phase 0]
+Needs Node 22+.
+
+```bash
+npm install
+npm run verify      # lint + tests + build
+npm run gate0       # reads agent #1996 live from Concordium testnet → evidence/gate0.json
+npm run test:live   # live testnet checks
+npm run dev         # web app
+```
+
+Behind an HTTPS proxy, prefix network commands with `NODE_USE_ENV_PROXY=1`. Copy `.env.example` to `.env` for local settings.
 
 ## Known limits
 

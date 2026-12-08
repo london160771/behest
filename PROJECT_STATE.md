@@ -4,22 +4,22 @@
 > Update at the end of every phase. Only write what was verified.
 > If this file and the repo disagree, the repo wins.
 
-**Last updated:** 2026-12-08 · **By:** Claude (chat) · **Commit:** docs only
+**Last updated:** 2026-12-08 · **By:** Claude Code · **Commit:** Phase 0
 
 ---
 
 ## 1. Right now
 
-- **Active phase:** Phase 0 — Import + Gate 0 (PRD §27)
-- **Status:** Not started
-- **Next step:** Coding agent imports AgentGate parts and runs Gate 0
+- **Active phase:** Phase 1 — Core engine (PRD §27)
+- **Status:** Phase 0 done
+- **Next step:** `core/` decide() + canonical hashing + receipts, `store/`, `chain/signatures.js"
 - **Blocked by:** nothing
 
 ## 2. Phase tracker
 
 | Phase (PRD §27) | Status | Verified on | Commit | Manual step |
 |---|---|---|---|---|
-| 0 — Import + Gate 0 | Not started | | | only if network blocked |
+| 0 — Import + Gate 0 | Done | 2026-12-08 | see git log | none needed |
 | 1 — Core engine | Not started | | | — |
 | 2 — API + deploy | Not started | | | Vercel + MongoDB Atlas |
 | 3 — Owner dashboard (real wallet) | Not started | | | Adesope signs |
@@ -31,19 +31,23 @@
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate | `npm run verify` | not run yet | |
-| Tests | `npm test` | not run yet | |
-| Live testnet | `npm run test:live` | not run yet | |
+| Full gate | `npm run verify` | pass (lint 0 warnings, 19 tests, build) | 2026-12-08 |
+| Tests | `npm test` | 19/19 pass | 2026-12-08 |
+| Live testnet | `npm run test:live` | 2/2 pass (one earlier run failed with upstream 429, see §8) | 2026-12-08 |
+| Gate 0 | `npm run gate0` | PASS → `evidence/gate0.json` | 2026-12-08 |
 | UI at 390px | screenshot | not run yet | |
 | Seeded scenario (PRD §19) | `/api/judge/run` | not run yet | |
 
 ## 4. What works (verified)
 
-- Agent #1996 registered on Concordium testnet by Adesope (2026-12-08, 1:57 AM local): native, active, owner `3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ`. Verified by screenshot of the testnet registry, not yet by code.
+- Agent #1996 read live from testnet by code (`npm run gate0`, `npm run test:live`): Active, owner `3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ`, registered 2026-12-08T01:57:23Z, no `agent_uri`.
+- `agents_by_owner` returns #1996 for its owner (indexer works on testnet).
+- `build_set_metadata` returns an unsigned `CIS-8004.setMetadata` payload for key `behest:mandate` (not sent).
+- Web shell from AgentGate builds (Home page, REAL TESTNET banner).
 
 ## 5. Real vs mocked right now
 
-Nothing built yet. See `REAL_VS_MOCKED.md` for the plan.
+Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL_VS_MOCKED.md`.
 
 ## 6. Live proof
 
@@ -72,7 +76,9 @@ Nothing built yet. See `REAL_VS_MOCKED.md` for the plan.
 ## 8. Known issues and limitations
 
 - Exact deadline time not confirmed.
-- Cloud network access to Concordium hosts not yet tested.
+- The cloud build env reaches the MCP server but **not** the gRPC node (`grpc.testnet.concordium.com:20000`, proxy limitation). Account-key reads for signature checks can only be tested live on the deployed server (PRD §16).
+- Agent #1996 has no Agent Card, so `check_badge` reports `badge_valid:false`; plumbing skips badge/card checks for agents without `agent_uri` (PRD §16).
+- One `test:live` run failed with an upstream `429 Too Many Requests` from the MCP server's node (mapped to `CHAIN_UNREACHABLE`); the rerun 20 s later passed.
 
 ## 9. Handoff notes
 
@@ -83,5 +89,6 @@ Nothing built yet. See `REAL_VS_MOCKED.md` for the plan.
 
 ## 10. Build log
 
+- **2026-12-08** — Phase 0 done: AgentGate web shell imported, MCP client + registry adapter, Gate 0 PASS, PRD §16 updated with evidence.
 - **2026-12-08** — PRD updated: multi-user product (wallet sign-in, my agents from chain, agent keys, inbox, public receipt verify)
 - **2026-12-08** — docs created (PRD, CLAUDE, PROJECT_STATE, ROADMAP, REAL_VS_MOCKED, README)
