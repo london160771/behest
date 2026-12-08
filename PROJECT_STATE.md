@@ -63,8 +63,8 @@ Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL
 
 | Item | Value |
 |---|---|
-| Live URL | none yet |
-| Judge Mode | none yet |
+| Live URL | https://behest-two.vercel.app (Vercel + MongoDB Atlas). `/api/health` 2026-12-08 13:33 UTC: ok, MCP and gRPC node reachable, store mongo |
+| Judge Mode | https://behest-two.vercel.app/judge (waiting on recorded signatures) |
 | Network | Concordium testnet |
 | Agent | #1996 · DID `ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XjiAjs7LUwa5EUQRn` · token `JyP9XjiAjs7LUwa5EUQRn` |
 | Owner account | `3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ` |
