@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ErrorBox, Icon, Mono, Panel, Progress, Prop, StatusChip } from './ui.jsx';
+import { ErrorBox, Ext, Icon, Mono, Panel, Progress, Prop, StatusChip } from './ui.jsx';
 import { useAction } from './useAction.js';
 import { mandateBody, signalBody, formatCents } from '../lib/bodies.js';
 import { signedPost } from '../lib/session.js';
 import { sendSetMetadata } from '../lib/wallet.js';
 
+const TX_EXPLORER = 'https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=';
 const DEFAULT_FORM = { actions: 'buy', counterparties: 'data-shop', perActionCapCents: '500', totalCapCents: '2000', expiresInHours: '72', checkInMinutes: '1440' };
 const FIELDS = [
   ['actions', 'Allowed actions (comma separated)'],
@@ -51,7 +52,11 @@ function Anchor({ agent, mandate, anchorPayload, onDone }) {
         </button>
         {!anchorPayload && <span className="small">Could not build the transaction right now; reload to retry.</span>}
       </div>
-      {action.result && <div className="small mt-2">Sent. Tx <Mono>{action.result}</Mono>. It shows as anchored once finalized (reload).</div>}
+      {action.result && (
+        <div className="small mt-2">
+          Sent. Tx <Ext href={`${TX_EXPLORER}${action.result}`}><Mono>{action.result.slice(0, 16)}…</Mono></Ext>. Reload in a minute; if it still says NOT ANCHORED, open the tx to see whether the chain rejected it.
+        </div>
+      )}
       {action.error && <div className="mt-2"><ErrorBox error={action.error} /></div>}
       <div className="small mt-2">Mandate hash <Mono>{mandate.hash}</Mono></div>
     </div>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { anchorValueHex } from '../core/anchorValue.js';
 import { createRegistry, normalizeAgent } from '../chain/registry.js';
 import { fakeMcp } from './helpers/fakeFetch.js';
 
@@ -29,10 +30,19 @@ describe('chain/registry', () => {
     expect(res.ok).toBe(false);
   });
 
-  it('reads the anchored mandate hash as lowercase hex, or null', async () => {
+  it('reads the anchored mandate hash stored as hex text, or null', async () => {
     const reg = (v) => createRegistry({ mcp: fakeMcp({ get_metadata: v }), network: 'testnet' });
-    expect(await reg({ value_hex: 'ABCD' }).anchoredMandateHash('7')).toBe('abcd');
+    const hash = 'ab'.repeat(32);
+    expect(await reg({ value_hex: anchorValueHex(hash).toUpperCase() }).anchoredMandateHash('7')).toBe(hash);
+    expect(await reg({ value_hex: hash }).anchoredMandateHash('7')).toBeNull();
     expect(await reg(null).anchoredMandateHash('7')).toBeNull();
+  });
+
+  it('builds setMetadata with the mandate hash as text bytes', async () => {
+    const seen = [];
+    const mcp = { callTool: async (name, args) => (seen.push(args), {}) };
+    await createRegistry({ mcp, network: 'testnet' }).buildSetMandate('7', 'cd'.repeat(32), 'OWN');
+    expect(seen[0]).toMatchObject({ key: 'behest:mandate', value_hex: '6364'.repeat(32), sender: 'OWN' });
   });
 
   it('lists agents by owner with full records', async () => {

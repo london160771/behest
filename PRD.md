@@ -357,6 +357,7 @@ No extra MVP endpoints beyond this table.
 | 2026-12-08 | Total-cap spend is a conditional atomic update (`spentCents <= cap - amount`) on the mandate | Two concurrent in-cap behests cannot overspend (test) |
 | 2026-12-08 | Signed messages are the canonical JSON string of the body; verified with web-sdk `verifyMessageSignature` | Same digest the Browser Wallet `signMessage` uses (account address + 8 zero bytes + message) |
 | 2026-12-08 | A signer account that does not exist on chain → `BAD_SIGNATURE` (its keys cannot verify anything). Lab attack 3 (`WRONG_SIGNER`) therefore needs a second real testnet account to sign | web-sdk needs the signer's on-chain keys |
+| 2026-12-08 | `behest:mandate` value = the mandate hash as 64 lowercase hex characters (ASCII bytes), not 32 raw bytes | Testnet rejected both raw-byte anchors from the owner with `InvalidMetadata` (-7208): txs `a756d526…f2f5`, `7018d66f…a8b7` (wallet-proxy accTransactions). Other registry users report -7208 for control/quote bytes |
 
 ---
 

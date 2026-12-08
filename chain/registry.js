@@ -1,6 +1,7 @@
 import { BehestError } from '../core/errors.js';
 import { evaluatePlumbing } from '../core/plumbing.js';
 import { MANDATE_METADATA_KEY } from '../config/app.js';
+import { anchorValueHex, mandateHashFromValueHex } from '../core/anchorValue.js';
 
 export function normalizeAgent(raw) {
   if (!raw) return null;
@@ -40,11 +41,11 @@ export function createRegistry({ mcp, network }) {
   async function anchoredMandateHash(tokenId) {
     const res = await call('get_metadata', { token_id: String(tokenId), key: MANDATE_METADATA_KEY });
     if (res === null) return null;
-    return typeof res.value_hex === 'string' ? res.value_hex.toLowerCase() : null;
+    return mandateHashFromValueHex(res.value_hex?.toLowerCase());
   }
 
   async function buildSetMandate(tokenId, hashHex, sender) {
-    return call('build_set_metadata', { token_id: String(tokenId), key: MANDATE_METADATA_KEY, value_hex: hashHex, sender });
+    return call('build_set_metadata', { token_id: String(tokenId), key: MANDATE_METADATA_KEY, value_hex: anchorValueHex(hashHex), sender });
   }
 
   return { agentByToken, agentsByOwner, plumbing, anchoredMandateHash, buildSetMandate };
