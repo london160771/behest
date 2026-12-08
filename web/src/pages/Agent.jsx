@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ErrorBox, Loading, Mono, PageHead, StatusChip } from '../components/ui.jsx';
+import ExportPanel from '../components/ExportPanel.jsx';
 import KeysPanel from '../components/KeysPanel.jsx';
 import MandatePanel from '../components/MandatePanel.jsx';
 import OrdersPanel from '../components/OrdersPanel.jsx';
@@ -43,6 +44,7 @@ export default function Agent() {
           <div className="col-12 col-lg-5">
             <KeysPanel detail={d} onChange={state.reload} />
             <ReceiptsPanel agentToken={token} version={d.orders.length} />
+            <ExportPanel detail={d} />
           </div>
         </div>
       )}

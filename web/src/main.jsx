@@ -6,6 +6,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Agent from './pages/Agent.jsx';
 import App from './pages/App.jsx';
+import Docs from './pages/Docs.jsx';
+import Judge from './pages/Judge.jsx';
 import Home from './pages/Home.jsx';
 import Verify from './pages/Verify.jsx';
 
@@ -22,6 +24,8 @@ createRoot(document.getElementById('root')).render(
           <Route path="app" element={<App />} />
           <Route path="app/:token" element={<Agent />} />
           <Route path="verify/:id" element={<Verify />} />
+          <Route path="docs" element={<Docs />} />
+          <Route path="judge" element={<Judge />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

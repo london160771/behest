@@ -23,17 +23,18 @@ export async function myAgents({ request, deps }) {
 
 export async function agentDetail({ request, params, deps }) {
   const { agent } = await requireOwner(request, params.token, deps);
-  const [plumbing, anchoredHash, mandate, keys, orders] = await Promise.all([
+  const [plumbing, anchoredHash, mandate, keys, orders, records] = await Promise.all([
     deps.registry.plumbing(agent.agentToken),
     deps.registry.anchoredMandateHash(agent.tokenId),
     mandateSummary(deps.store, agent.agentToken, deps.clock()),
     deps.store.listAgentKeys(agent.agentToken),
     deps.store.listBehests(agent.agentToken),
+    deps.store.listRecords(agent.agentToken),
   ]);
   const { agent: _agent, ...plumbingFacts } = plumbing;
   const anchored = Boolean(mandate && anchoredHash === mandate.hash);
   const anchorPayload = mandate && !anchored ? await deps.registry.buildSetMandate(agent.tokenId, mandate.hash, agent.owner).catch(() => null) : null;
-  return json(200, { agent, plumbing: plumbingFacts, anchoredHash, anchored, anchorPayload, mandate, keys, orders });
+  return json(200, { agent, plumbing: plumbingFacts, anchoredHash, anchored, anchorPayload, mandate, keys, orders, records });
 }
 
 export async function createKey({ request, params, deps }) {

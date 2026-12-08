@@ -18,6 +18,9 @@ export default function Home() {
         <Link className="btn btn-primary" to="/app">
           Open app
         </Link>
+        <Link className="btn btn-secondary" to="/judge">
+          Try the demo
+        </Link>
       </div>
     </>
   );

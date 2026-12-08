@@ -34,6 +34,10 @@ export function createMemoryStore() {
         },
       );
     },
+    async listRecords(agentToken) {
+      const byAgent = scoped(agentToken);
+      return { mandates: mandates.find(byAgent), checkins: checkins.find(byAgent), revocations: revocations.find(byAgent) };
+    },
     async insertRevocation(rec) {
       return revocations.insert(rec);
     },

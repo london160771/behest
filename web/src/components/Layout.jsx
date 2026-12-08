@@ -4,6 +4,8 @@ import { Mark } from './ui.jsx';
 const NAV = [
   ['/', 'Home'],
   ['/app', 'My agents'],
+  ['/judge', 'Try the demo'],
+  ['/docs', 'Docs'],
 ];
 
 export default function Layout() {

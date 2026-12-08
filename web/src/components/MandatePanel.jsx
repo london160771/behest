@@ -5,14 +5,14 @@ import { mandateBody, signalBody, formatCents } from '../lib/bodies.js';
 import { signedPost } from '../lib/session.js';
 import { sendSetMetadata } from '../lib/wallet.js';
 
-const DEFAULT_FORM = { actions: 'buy', counterparties: 'data-shop', perActionCapCents: '500', totalCapCents: '2000', expiresInHours: '72', checkInHours: '24' };
+const DEFAULT_FORM = { actions: 'buy', counterparties: 'data-shop', perActionCapCents: '500', totalCapCents: '2000', expiresInHours: '72', checkInMinutes: '1440' };
 const FIELDS = [
   ['actions', 'Allowed actions (comma separated)'],
   ['counterparties', 'Allowed counterparties (comma separated)'],
   ['perActionCapCents', 'Per-action cap (cents)'],
   ['totalCapCents', 'Total cap (cents)'],
   ['expiresInHours', 'Expires in (hours)'],
-  ['checkInHours', 'Check in at least every (hours)'],
+  ['checkInMinutes', 'Check in at least every (minutes)'],
 ];
 
 function NewMandate({ agent, onDone }) {
@@ -69,7 +69,7 @@ export default function MandatePanel({ detail, onChange }) {
           <ul className="small mt-2 mb-0">
             <li>Actions: {mandate.body.allowedActions.join(', ')} · Counterparties: {mandate.body.allowedCounterparties.join(', ')}</li>
             <li>Caps: {formatCents(mandate.body.perActionCapCents)} per action, {formatCents(mandate.body.totalCapCents)} total · spent {formatCents(mandate.spentCents)}</li>
-            <li>Expires {mandate.body.expiresAt} · check in every {mandate.body.checkInIntervalSec / 3600} h · last check-in {mandate.lastCheckinAt || 'none'}</li>
+            <li>Expires {mandate.body.expiresAt} · check in every {mandate.body.checkInIntervalSec / 60} min · last check-in {mandate.lastCheckinAt || 'none'}</li>
           </ul>
           {!anchored && !ended && <Anchor agent={agent} mandate={mandate} anchorPayload={anchorPayload} onDone={onChange} />}
           {!ended && (

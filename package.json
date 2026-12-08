@@ -16,7 +16,8 @@
     "build": "vite build --config web/vite.config.js",
     "verify": "npm run lint && npm test && npm run build",
     "gate0": "node scripts/gate0.js",
-    "dev:api": "node scripts/dev-api.js"
+    "dev:api": "node scripts/dev-api.js",
+    "demo-agent": "node scripts/demo-agent.js"
   },
   "dependencies": {
     "@concordium/browser-wallet-api-helpers": "3.3.0",

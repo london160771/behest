@@ -1,6 +1,7 @@
 const iso = (ms) => new Date(ms).toISOString();
 const SECONDS_PER_HOUR = 3600;
 const MS_PER_HOUR = SECONDS_PER_HOUR * 1000;
+const SECONDS_PER_MINUTE = 60;
 const CENTS_PER_DOLLAR = 100;
 
 const list = (text) =>
@@ -19,7 +20,7 @@ export function mandateBody({ agent, owner, form, now, nonce }) {
     perActionCapCents: Number(form.perActionCapCents),
     totalCapCents: Number(form.totalCapCents),
     expiresAt: iso(now + Number(form.expiresInHours) * MS_PER_HOUR),
-    checkInIntervalSec: Number(form.checkInHours) * SECONDS_PER_HOUR,
+    checkInIntervalSec: Number(form.checkInMinutes) * SECONDS_PER_MINUTE,
     issuedAt: iso(now),
     nonce,
   };

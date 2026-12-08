@@ -23,7 +23,7 @@
 | 1 — Core engine | Done | 2026-12-08 | see git log | — |
 | 2 — API + deploy | Code done, deploy pending | 2026-12-08 | see git log | Vercel + MongoDB Atlas (waiting) |
 | 3 — Owner dashboard (real wallet) | UI built, waiting on deploy + Adesope's wallet signatures | | see git log | Adesope signs |
-| 4 — Demo agent, docs, lab, Judge Mode | Not started | | | — |
+| 4 — Demo agent, docs, lab, Judge Mode | Built; Judge waits on recorded signatures (`config/demo-fixtures.json`) | | see git log | needs Phase 3 signatures |
 | 5 — README + submission text | Not started | | | Video |
 | 6 — P1 extras | Not started | | | — |
 
@@ -31,8 +31,8 @@
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate | `npm run verify` | pass (lint 0 warnings, 111 tests, build) | 2026-12-08 |
-| Tests | `npm test` | 111/111 pass | 2026-12-08 |
+| Full gate | `npm run verify` | pass (lint 0 warnings, 115 tests, build) | 2026-12-08 |
+| Tests | `npm test` | 115/115 pass | 2026-12-08 |
 | Live testnet | `npm run test:live` | 2/2 pass (one earlier run failed with upstream 429, see §8) | 2026-12-08 |
 | Gate 0 | `npm run gate0` | PASS → `evidence/gate0.json` | 2026-12-08 |
 | UI at 390px | screenshot | not run yet | |
@@ -51,6 +51,8 @@
 - Local API against real testnet (memory store): `/api/v1/check` on agent #1996 with an unsigned instruction → `NOT_A_BEHEST` + receipt id.
 - Owner dashboard `/app` (wallet sign-in, My agents), `/app/:token` (live chain facts, mandate sign + anchor via wallet `sendTransaction`, check-in, revoke, signed orders, agent keys, receipts, alibi), `/verify/:id`. Rendered at 390px with no page errors (mocked API data in a local browser run; real wallet flow not yet run).
 - Wallet anchoring: a hand-built parameter type schema for `CIS-8004.setMetadata` serializes the MCP `parameter_json` to exactly the MCP `parameter_hex` (`test/setMetadataSchema.test.js`).
+- Judge Mode: `POST /api/judge/run` + `/judge`. With fixtures made by generated test keys it gives exactly ALLOW + the 8 lab codes in §18 order, 9 receipts, alibi "none" (`test/judge.test.js`). Real run needs Adesope's recorded signatures in `config/demo-fixtures.json` (empty now; the endpoint says which roles are missing).
+- `/docs` developer guide with copy-paste agent code and a "sign an order with any wallet" tester (gives WRONG_SIGNER for non-owners). `npm run demo-agent` (scripts/demo-agent.js) pulls the inbox and checks each order plus an injected page text via the public API.
 - Stores: in-memory and MongoDB with the same contract (Mongo contract runs in `test:live` when `MONGODB_URI` is set; not run yet).
 
 ## 5. Real vs mocked right now
@@ -97,6 +99,7 @@ Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL
 
 ## 10. Build log
 
+- **2026-12-08** — Phase 4 built (judge runner, /judge, /docs, demo agent); waits on recorded signatures.
 - **2026-12-08** — Phase 3 dashboard built; acceptance waits on deploy + real wallet signing.
 - **2026-12-08** — Phase 2 code done (105 tests); Vercel project creation via connector was refused by the session's permission check, so deploy is manual.
 - **2026-12-08** — Phase 1 done: core engine, signatures, stores, check service; 82 tests.

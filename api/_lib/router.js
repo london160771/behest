@@ -4,6 +4,7 @@ import { challenge, logout, verify } from './handlers/auth.js';
 import { agentDetail, alibi, createKey, deleteKey, listReceipts, myAgents } from './handlers/agents.js';
 import { createBehest, createCheckin, createMandate, createRevocation } from './handlers/signed.js';
 import { check, health, inbox, receipt } from './handlers/public.js';
+import { judgeRun } from './handlers/judge.js';
 
 const ROUTES = [
   ['GET', '/api/health', health, null, false],
@@ -23,6 +24,7 @@ const ROUTES = [
   ['GET', '/api/v1/inbox', inbox],
   ['POST', '/api/v1/check', check, 'check'],
   ['GET', '/api/v1/receipts/:id', receipt, 'verify'],
+  ['POST', '/api/judge/run', judgeRun, 'judge'],
 ];
 
 const compiled = ROUTES.map(([method, path, handler, bucket, needsStore = true]) => ({

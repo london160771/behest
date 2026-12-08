@@ -7,7 +7,7 @@ const HASH = 'b'.repeat(64);
 
 describe('web bodies match the server schemas', () => {
   it('builds a valid mandate from the form', () => {
-    const form = { actions: 'buy, subscribe', counterparties: 'data-shop', perActionCapCents: '500', totalCapCents: '2000', expiresInHours: '24', checkInHours: '1' };
+    const form = { actions: 'buy, subscribe', counterparties: 'data-shop', perActionCapCents: '500', totalCapCents: '2000', expiresInHours: '24', checkInMinutes: '60' };
     const body = mandateBody({ agent: 'A', owner: 'O', form, now, nonce: 'n' });
     expect(validate('mandate', body)).toEqual({ ok: true, errors: [] });
     expect(body).toMatchObject({ allowedActions: ['buy', 'subscribe'], checkInIntervalSec: 3600, expiresAt: '2026-12-09T10:00:00.000Z' });

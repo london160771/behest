@@ -45,6 +45,10 @@ export function createMongoStore(db) {
       const res = await c('mandates').updateOne({ agentToken, hash, spentCents: { $lte: totalCapCents - amountCents } }, { $inc: { spentCents: amountCents } });
       return res.modifiedCount === 1;
     },
+    async listRecords(agentToken) {
+      const [mandates, checkins, revocations] = await Promise.all(['mandates', 'checkins', 'revocations'].map((n) => c(n).find({ agentToken }, noId).toArray()));
+      return { mandates, checkins, revocations };
+    },
     insertRevocation: (rec) => insertUnique(c('revocations'), rec),
     async isRevoked(agentToken, mandateHash) {
       return (await c('revocations').countDocuments({ agentToken, mandateHash }, { limit: 1 })) > 0;

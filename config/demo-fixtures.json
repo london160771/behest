@@ -1,0 +1,12 @@
+{
+  "agentToken": "JyP9XjiAjs7LUwa5EUQRn",
+  "note": "Filled from the owner wallet signatures recorded in Phase 3. Empty roles mean not recorded yet.",
+  "mandate": null,
+  "checkins": [],
+  "valid": null,
+  "overCap": null,
+  "wrongSigner": null,
+  "mismatch": null,
+  "revocation": null,
+  "silent": null
+}
