@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
 import { Icon, Mark } from './ui.jsx';
 
 const NAV = [
@@ -16,11 +16,37 @@ const TITLES = [
   ['/verify', 'Receipt', 'receipt'],
 ];
 
-function titleFor(path) {
+const AGENT_NAV = [
+  ['', 'Overview', 'shield'],
+  ['orders', 'Orders', 'send'],
+  ['keys', 'Agent keys', 'key'],
+  ['receipts', 'Receipts', 'receipt'],
+];
+
+function titleFor(path, section) {
+  if (section !== undefined) return AGENT_NAV.find(([to]) => to === section) ?? AGENT_NAV[0];
   return TITLES.find(([prefix]) => path.startsWith(prefix)) ?? ['/', 'Home', 'home'];
 }
 
-function Sidebar({ onClose }) {
+function AgentNav({ token }) {
+  return (
+    <nav>
+      <div className="bh-side-label">This agent</div>
+      <ul className="bh-side-nav">
+        {AGENT_NAV.map(([to, label, icon]) => (
+          <li key={label}>
+            <NavLink to={`/app/${token}${to ? `/${to}` : ''}`} end>
+              <Icon name={icon} size={17} />
+              {label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function Sidebar({ onClose, token }) {
   return (
     <aside className="bh-sidebar" id="bh-sidebar" aria-label="Main">
       <div className="d-flex align-items-center justify-content-between">
@@ -40,7 +66,7 @@ function Sidebar({ onClose }) {
         <ul className="bh-side-nav">
           {NAV.map(([to, label, icon]) => (
             <li key={to}>
-              <NavLink to={to} end={to === '/'}>
+              <NavLink to={to} end={to !== '/judge' && to !== '/docs'}>
                 <Icon name={icon} size={17} />
                 {label}
               </NavLink>
@@ -48,6 +74,7 @@ function Sidebar({ onClose }) {
           ))}
         </ul>
       </nav>
+      {token && <AgentNav token={token} />}
       <div className="bh-side-foot">
         <p className="bh-side-note mb-0">Concordium testnet only. Purchases and transfers are simulated; the checks are real.</p>
         <ul className="bh-side-nav">
@@ -65,7 +92,9 @@ function Sidebar({ onClose }) {
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const [, title, titleIcon] = titleFor(pathname);
+  const agentMatch = useMatch('/app/:token/*');
+  const token = agentMatch?.params.token;
+  const [, title, titleIcon] = titleFor(pathname, token ? agentMatch.params['*'] : undefined);
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
@@ -80,7 +109,7 @@ export default function Layout() {
   }, [open]);
   return (
     <div className={`bh-shell ${open ? 'is-open' : ''}`}>
-      <Sidebar onClose={() => setOpen(false)} />
+      <Sidebar onClose={() => setOpen(false)} token={token} />
       <div className="bh-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
       <div className="bh-main">
         <header className="bh-topbar">
