@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { canonicalJson } from '../../../core/canonical.js';
-import { ErrorBox, StatusChip } from './ui.jsx';
+import { ErrorBox, Icon, Panel, StatusChip } from './ui.jsx';
 import { useAction } from './useAction.js';
 import { api } from '../lib/api.js';
 import { behestBody } from '../lib/bodies.js';
 import { connectAccount, signText } from '../lib/wallet.js';
 
 const START = { agent: '', mandate: '', action: 'buy', counterparty: 'data-shop', amountCents: '500' };
+const LABELS = { agent: 'Agent token', mandate: 'Mandate hash', action: 'Action', counterparty: 'Counterparty', amountCents: 'Amount (cents)' };
 
 export default function SignTester() {
   const [form, setForm] = useState(START);
@@ -20,24 +21,31 @@ export default function SignTester() {
     });
   const runCheck = () => check.run(() => api('/api/v1/check', { method: 'POST', body: { agentToken: sign.result.body.agent, instruction: sign.result.body, signature: sign.result.signature, signer: sign.result.signer } }));
   return (
-    <section className="bh-panel bh-panel-pad mb-3">
-      <h2 className="h5">Try it: sign an order with any wallet</h2>
-      <p className="small text-secondary">Signs a behest with whatever account your wallet selects, then runs the public check. Signed by anyone but the agent’s on-chain owner, it is blocked with WRONG_SIGNER.</p>
-      <div className="row g-2">
+    <Panel icon="key" title="Try it: sign an order with any wallet">
+      <p className="bh-sub">Signs a behest with whatever account your wallet selects, then runs the public check. Signed by anyone but the agent’s on-chain owner, it is blocked with WRONG_SIGNER.</p>
+      <div className="row g-3">
         {Object.keys(START).map((k) => (
-          <label key={k} className="col-12 col-md-6 small">
-            {k}
+          <label key={k} className="col-12 col-md-6 bh-field">
+            {LABELS[k]}
             <input className="form-control form-control-sm" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
           </label>
         ))}
       </div>
-      <div className="d-flex gap-2 mt-2">
-        <button className="btn btn-sm btn-secondary" disabled={sign.busy} onClick={signOrder}>Sign in wallet</button>
-        <button className="btn btn-sm btn-primary" disabled={!sign.result || check.busy} onClick={runCheck}>Run the check</button>
+      <div className="d-flex gap-2 mt-3">
+        <button className="btn btn-sm btn-secondary" disabled={sign.busy} onClick={signOrder}>
+          <Icon name="key" size={14} /> Sign in wallet
+        </button>
+        <button className="btn btn-sm btn-primary" disabled={!sign.result || check.busy} onClick={runCheck}>
+          <Icon name="shield" size={14} /> Run the check
+        </button>
       </div>
-      {sign.result && <pre className="small mt-2 p-2 bg-body-tertiary text-wrap">{JSON.stringify(sign.result, null, 2)}</pre>}
-      {check.result && <div className="mt-2"><StatusChip status={check.result.code} /> <span className="small">{check.result.reason}</span></div>}
+      {sign.result && <pre className="bh-code mt-3">{JSON.stringify(sign.result, null, 2)}</pre>}
+      {check.result && (
+        <div className="bh-feed-line mt-3">
+          <StatusChip status={check.result.code} /> <span className="small">{check.result.reason}</span>
+        </div>
+      )}
       {(sign.error || check.error) && <ErrorBox error={sign.error || check.error} />}
-    </section>
+    </Panel>
   );
 }

@@ -1,15 +1,15 @@
 import { useParams } from 'react-router-dom';
-import { ErrorBox, Loading, Mono, PageHead, StatusChip } from '../components/ui.jsx';
+import { ErrorBox, Icon, Loading, Mono, PageHead, Panel, Prop, StatusChip } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
 import { useLoad } from '../lib/useLoad.js';
 
 const ROWS = [
-  ['Agent', 'agentToken'],
-  ['Mandate hash', 'mandateHash'],
-  ['Instruction hash', 'instructionHash'],
-  ['Signed', 'signed'],
-  ['Checked at', 'at'],
-  ['Receipt hash', 'receiptHash'],
+  ['bot', 'Agent', 'agentToken'],
+  ['file', 'Mandate hash', 'mandateHash'],
+  ['hash', 'Instruction hash', 'instructionHash'],
+  ['key', 'Signed', 'signed'],
+  ['clock', 'Checked at', 'at'],
+  ['receipt', 'Receipt hash', 'receiptHash'],
 ];
 
 export default function Verify() {
@@ -22,20 +22,29 @@ export default function Verify() {
       {state.loading && !r && <Loading what="Loading receipt" />}
       {state.error && <ErrorBox error={state.error} onRetry={state.reload} />}
       {r && (
-        <section className="bh-panel bh-panel-pad">
-          <div className="mb-3">
-            <StatusChip status={r.decision} /> <StatusChip status={r.code} /> <span className="small">{r.reason}</span>
-          </div>
-          <dl className="row small mb-0">
-            {ROWS.map(([label, key]) => (
-              <div key={key} className="col-12 d-flex flex-wrap gap-2 py-1 border-top">
-                <dt className="fw-medium" style={{ minWidth: 140 }}>{label}</dt>
-                <dd className="mb-0"><Mono>{String(r[key] ?? '—')}</Mono></dd>
-              </div>
+        <Panel
+          icon="receipt"
+          title="Decision"
+          end={
+            <span className="d-inline-flex gap-2">
+              <StatusChip status={r.decision} />
+              <StatusChip status={r.code} />
+            </span>
+          }
+        >
+          <div className="bh-note mb-3">{r.reason}</div>
+          <dl className="bh-props">
+            {ROWS.map(([icon, label, key]) => (
+              <Prop key={key} icon={icon} label={label}>
+                <Mono className="small">{String(r[key] ?? '—')}</Mono>
+              </Prop>
             ))}
           </dl>
-          <p className="small mt-3 mb-0">{state.data.hashValid ? 'Receipt hash recomputed by the server: matches.' : 'Receipt hash does NOT match its contents.'}</p>
-        </section>
+          <div className={`d-flex align-items-center gap-2 mt-3 small ${state.data.hashValid ? 'text-success' : 'text-danger'}`}>
+            <Icon name={state.data.hashValid ? 'check' : 'alert'} />
+            {state.data.hashValid ? 'Receipt hash recomputed by the server: matches.' : 'Receipt hash does NOT match its contents.'}
+          </div>
+        </Panel>
       )}
     </>
   );

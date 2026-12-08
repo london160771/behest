@@ -1,4 +1,4 @@
-import { PageHead } from '../components/ui.jsx';
+import { PageHead, Panel } from '../components/ui.jsx';
 import SignTester from '../components/SignTester.jsx';
 
 const SAMPLE = `const BEHEST = 'https://<your-behest-url>';
@@ -33,29 +33,44 @@ const STEPS = [
   ['Receipts', 'Anyone can verify a decision at /verify/<receiptId>. The owner’s identity is never shown there.'],
 ];
 
+const CODES = ['CHAIN_UNREACHABLE', 'PLUMBING_FAILED', 'NOT_A_BEHEST', 'BAD_SIGNATURE', 'WRONG_SIGNER', 'MANDATE_MISMATCH', 'MANDATE_REVOKED', 'MANDATE_EXPIRED', 'OWNER_SILENT', 'OUT_OF_MANDATE', 'REPLAY'];
+
 export default function Docs() {
   return (
     <>
       <PageHead title="Developer guide">Make your agent obey only orders its verified owner signed on Concordium.</PageHead>
-      <section className="bh-panel bh-panel-pad mb-3">
-        <ol className="small mb-0">
-          {STEPS.map(([title, text]) => (
-            <li key={title} className="mb-1">
-              <strong>{title}.</strong> {text}
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="bh-panel bh-panel-pad mb-3">
-        <h2 className="h5">Agent code (Node 22, no SDK)</h2>
-        <pre className="small p-3 rounded bg-dark text-light text-wrap mb-0">{SAMPLE}</pre>
-      </section>
-      <section className="bh-panel bh-panel-pad mb-3 small">
-        <h2 className="h5">Check response</h2>
-        <p className="mb-1"><code>{'{ decision: "ALLOW" | "BLOCK", code, reason, receiptId, receiptHash, plumbing }'}</code></p>
-        <p className="mb-0">Codes: CHAIN_UNREACHABLE, PLUMBING_FAILED, NOT_A_BEHEST, BAD_SIGNATURE, WRONG_SIGNER, MANDATE_MISMATCH, MANDATE_REVOKED, MANDATE_EXPIRED, OWNER_SILENT, OUT_OF_MANDATE, REPLAY. Errors carry code, retryable and nextAction.</p>
-      </section>
-      <SignTester />
+      <div className="row g-3">
+        <div className="col-12 col-xl-5 d-grid gap-3 align-content-start">
+          <Panel icon="book" title="How it works" count={STEPS.length}>
+            <ol className="bh-list">
+              {STEPS.map(([title, text], i) => (
+                <li key={title}>
+                  <span className="bh-avatar">{i + 1}</span>
+                  <div>
+                    <div className="fw-medium">{title}</div>
+                    <div className="bh-sub">{text}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+          <Panel icon="shield" title="Check response">
+            <pre className="bh-code mb-3">{'{ decision: "ALLOW" | "BLOCK", code, reason,\n  receiptId, receiptHash, plumbing }'}</pre>
+            <div className="d-flex flex-wrap gap-1 mb-2">
+              {CODES.map((c) => (
+                <span key={c} className="bh-tag bh-tag-mono">{c}</span>
+              ))}
+            </div>
+            <p className="bh-sub mb-0">Errors carry code, retryable and nextAction.</p>
+          </Panel>
+        </div>
+        <div className="col-12 col-xl-7 d-grid gap-3 align-content-start">
+          <Panel icon="file" title="Agent code (Node 22, no SDK)">
+            <pre className="bh-code">{SAMPLE}</pre>
+          </Panel>
+          <SignTester />
+        </div>
+      </div>
     </>
   );
 }
