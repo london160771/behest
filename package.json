@@ -1,0 +1,35 @@
+{
+  "name": "behest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Behest: your AI agent only takes orders from you, and Concordium proves who you are.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --config web/vite.config.js",
+    "test": "vitest run --config vitest.config.js",
+    "test:live": "vitest run --config vitest.live.config.js",
+    "lint": "eslint . --max-warnings 0",
+    "build": "vite build --config web/vite.config.js",
+    "verify": "npm run lint && npm test && npm run build",
+    "gate0": "node scripts/gate0.js"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}
