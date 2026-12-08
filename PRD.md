@@ -303,7 +303,7 @@ No extra MVP endpoints beyond this table.
 |---|---|---|
 | CIS-8004 Agent Registry (agent #1996) | Source of the current owner | `chain/registry.js` |
 | MCP server `is_active`, `check_badge`, `verify_agent_card`, `get_metadata` | Plumbing + reading the anchored mandate hash | `chain/registry.js` |
-| MCP `build_set_metadata` + Browser Wallet | Writes the mandate hash on-chain | `web/src/pages/Owner.jsx` |
+| MCP `build_set_metadata` + Browser Wallet | Writes the mandate hash on-chain | `web/src/components/MandatePanel.jsx`, `web/src/lib/wallet.js` |
 | Concordium account keys (`@concordium/web-sdk`) | Verifies every signature against the owner account | `chain/signatures.js` |
 | Concordium Browser Wallet | Owner signs mandate, behests, check-ins, revocations | `web/src/lib/wallet.js` |
 
