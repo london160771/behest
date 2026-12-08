@@ -8,10 +8,10 @@ Stated plainly. The UI banner always shows **`REAL TESTNET`**. Simulated parts c
 |---|---|---|
 | Agent #1996 lookups (owner, active, badge, card, metadata) | Real — Concordium testnet | `evidence/gate0.json`, `test/live/registry.live.test.js` |
 | Mandate hash on-chain (`behest:mandate`) | Real, or fallback B (off-chain signed mandate) — see PRD §16 | [tx hash] |
-| Owner signatures (mandate, behests, check-ins, revocation) | Real — Adesope's testnet account | [signer address + recorded signature] |
+| Owner signatures (mandate, behests, check-ins, revocation) | Real — owner `3FvSBSq…ZkkV1VZ`, recorded 2026-12-08 in the Concordium Browser Wallet | `config/demo-fixtures.json` |
 | Signature verification | Real — live, against on-chain account keys | `test/signatures.test.js` (generated keys); live owner check pending Phase 3 |
-| Judge Mode | Real recorded signatures, verified live on every run; clock pinned to recording time | `test/judge.test.js` (test keys); real recording pending |
-| Wrong-signer attack | Unit tests: generated key. Judge Mode: a second real testnet account (a key with no on-chain account cannot verify) | `test/check.test.js` |
+| Judge Mode | Real recorded signatures, verified live on every run; clock pinned to recording time | `test/judge.test.js` (test keys); live run on https://behest-two.vercel.app/judge 2026-12-08: 9/9 as expected, 3/3 owner signatures valid |
+| Wrong-signer attack | Unit tests: generated key. Judge Mode: a second real testnet account `4B48uit…ZT5` (a key with no on-chain account cannot verify) | `test/check.test.js` |
 | The purchase / transfer the agent performs | **Simulated** — no money moves | UI tag |
 | Court disclosure in the alibi view | **Simulated** explanation | UI tag |
 | Demo agent | Scripted, deterministic (no LLM) | — |

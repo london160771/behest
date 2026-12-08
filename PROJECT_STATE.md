@@ -23,7 +23,7 @@
 | 1 — Core engine | Done | 2026-12-08 | see git log | — |
 | 2 — API + deploy | Code done, deploy pending | 2026-12-08 | see git log | Vercel + MongoDB Atlas (waiting) |
 | 3 — Owner dashboard (real wallet) | UI built, waiting on deploy + Adesope's wallet signatures | | see git log | Adesope signs |
-| 4 — Demo agent, docs, lab, Judge Mode | Built; Judge waits on recorded signatures (`config/demo-fixtures.json`) | | see git log | needs Phase 3 signatures |
+| 4 — Demo agent, docs, lab, Judge Mode | Done; live Judge run 9/9 with recorded signatures | 2026-12-08 | f9d24f8 | |
 | 5 — README + submission text | Not started | | | Video |
 | 6 — P1 extras | Not started | | | — |
 
@@ -51,7 +51,7 @@
 - Local API against real testnet (memory store): `/api/v1/check` on agent #1996 with an unsigned instruction → `NOT_A_BEHEST` + receipt id.
 - Owner dashboard `/app` (wallet sign-in, My agents), `/app/:token` (live chain facts, mandate sign + anchor via wallet `sendTransaction`, check-in, revoke, signed orders, agent keys, receipts, alibi), `/verify/:id`. Rendered at 390px with no page errors (mocked API data in a local browser run; real wallet flow not yet run).
 - Wallet anchoring: a hand-built parameter type schema for `CIS-8004.setMetadata` serializes the MCP `parameter_json` to exactly the MCP `parameter_hex` (`test/setMetadataSchema.test.js`).
-- Judge Mode: `POST /api/judge/run` + `/judge`. With fixtures made by generated test keys it gives exactly ALLOW + the 8 lab codes in §18 order, 9 receipts, alibi "none" (`test/judge.test.js`). Real run needs Adesope's recorded signatures in `config/demo-fixtures.json` (empty now; the endpoint says which roles are missing).
+- Judge Mode: `POST /api/judge/run` + `/judge`. With fixtures made by generated test keys it gives exactly ALLOW + the 8 lab codes in §18 order, 9 receipts, alibi "none" (`test/judge.test.js`). Live run with the recorded signatures in `config/demo-fixtures.json` (2026-12-08): 9/9 as expected, owner signatures valid, alibi "none".
 - `/docs` developer guide with copy-paste agent code and a "sign an order with any wallet" tester (gives WRONG_SIGNER for non-owners). `npm run demo-agent` (scripts/demo-agent.js) pulls the inbox and checks each order plus an injected page text via the public API.
 - Stores: in-memory and MongoDB with the same contract (Mongo contract runs in `test:live` when `MONGODB_URI` is set; not run yet).
 
@@ -64,13 +64,13 @@ Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL
 | Item | Value |
 |---|---|
 | Live URL | https://behest-two.vercel.app (Vercel + MongoDB Atlas). `/api/health` 2026-12-08 13:33 UTC: ok, MCP and gRPC node reachable, store mongo |
-| Judge Mode | https://behest-two.vercel.app/judge (waiting on recorded signatures) |
+| Judge Mode | https://behest-two.vercel.app/judge — live 9/9 as expected (2026-12-08) |
 | Network | Concordium testnet |
 | Agent | #1996 · DID `ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XjiAjs7LUwa5EUQRn` · token `JyP9XjiAjs7LUwa5EUQRn` |
 | Owner account | `3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ` |
 | On-chain metadata hash (registration) | `0x3f673a071d7416a18f81f369b45bfda0fa1f2bfa7c543dde334c6a23ec3c5ac4` |
 | Metadata URL | not set |
-| Real transactions | registration only (hash not recorded yet) |
+| Real transactions | registration `d71d5fc0…40ce`; mandate anchor (setMetadata `behest:mandate`) succeeded 2026-12-08; two earlier raw-byte anchors rejected -7208 (`a756d526…f2f5`, `7018d66f…a8b7`) |
 
 ## 7. Demo recordings (PRD §22)
 
@@ -100,6 +100,7 @@ Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL
 ## 10. Build log
 
 - **2026-12-08** — Phase 4 built (judge runner, /judge, /docs, demo agent); waits on recorded signatures.
+- **2026-12-08** — Deployed (Vercel + Atlas). Anchor value fixed to hex text. Owner signatures recorded; live Judge 9/9.
 - **2026-12-08** — Phase 3 dashboard built; acceptance waits on deploy + real wallet signing.
 - **2026-12-08** — Phase 2 code done (105 tests); Vercel project creation via connector was refused by the session's permission check, so deploy is manual.
 - **2026-12-08** — Phase 1 done: core engine, signatures, stores, check service; 82 tests.
