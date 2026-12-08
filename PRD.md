@@ -9,7 +9,7 @@
 | **Date** | 2026-12-08 |
 | **Owner** | Adesope (Ayyoweb3) |
 | **Hackathon / track** | Concordium Trusted Agents Hackathon (Encode Club) |
-| **Official deadline** | Wed 9 Dec 2026 — exact time NOT confirmed yet (Adesope to check the Encode page) |
+| **Official deadline** | Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form |
 | **Internal cutoff** | Wed 9 Dec 2026, 10:00 WAT (move it if the official time is later) |
 | **Network** | Concordium **testnet** only |
 | **Links** | Repo: https://github.com/london160771/behest · Live: [ ] · Video: [ ] · Judge Mode: [live]/judge |
@@ -603,5 +603,5 @@ After the internal cutoff: fixes only. After the deadline: no feature commits.
 
 | # | Question | Owner | Decide by |
 |---|---|---|---|
-| 1 | Exact submission deadline time and timezone | Adesope | ASAP |
+| 1 | Exact submission deadline time and timezone — answered: Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form | Adesope | done |
 | 2 | Encode rules on reusing prior work | Adesope | Before submission |

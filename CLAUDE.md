@@ -8,7 +8,7 @@
 **Behest** — a multi-user command layer for AI agents: an agent only obeys orders signed by its verified on-chain owner on Concordium. Everything else is data.
 **This is a real multi-user product**, not a single-user demo. Wallet = login, chain = ownership. Agent #1996 is only the seeded demo workspace for `/judge`.
 Tagline: Your AI agent only takes orders from you, and Concordium proves who "you" is.
-Hackathon: Concordium Trusted Agents Hackathon (Encode Club). Deadline: Wed 9 Dec 2026 (exact time unconfirmed). **Internal cutoff: 9 Dec 10:00 WAT.**
+Hackathon: Concordium Trusted Agents Hackathon (Encode Club). Deadline: Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form. **Internal cutoff: 9 Dec 10:00 WAT.**
 Network: **Concordium testnet only.** Agent: **#1996**.
 
 Memorable flow: `MANDATE → BEHEST → CHECK → INJECTION BLOCKED → REVOKE / GO QUIET → RECEIPT`

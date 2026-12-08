@@ -47,11 +47,17 @@ Remove Concordium and Behest has no root of authority.
 
 Open https://behest-two.vercel.app/judge and press "Run the story and the attacks". You get 1 ALLOW and 8 blocks: NOT_A_BEHEST, BAD_SIGNATURE, WRONG_SIGNER, OUT_OF_MANDATE, REPLAY, MANDATE_MISMATCH, MANDATE_REVOKED, OWNER_SILENT. Each has a public receipt, and the alibi shows no signed order exists for the $200 transfer.
 
+## Concordium components to tick
+
+- **Agent Registry MCP server:** every registry read (owner, active status, anchored mandate, agents by owner) and the `setMetadata` builder go through it.
+- **Agent Registry & badge:** the CIS-8004 registry is the root of authority (owner + on-chain mandate). Badge and Agent Card checks are built into the plumbing check and run for any agent that has an Agent Card. Demo agent #1996 has no card, so those two checks are skipped for it, and the UI says so.
+
 ## Links
 
 - Repo: https://github.com/london160771/behest
 - Live: https://behest-two.vercel.app
 - Judge Mode: https://behest-two.vercel.app/judge
+- On chain (CCDScan): https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=67b5bee8741011e53644b780d0a9ccd9331f1c3e7dd55396f5df071bfc8858bc (Mandate B anchored on agent #1996)
 - Video: (add link)
 
 ## Prior work

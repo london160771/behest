@@ -13,7 +13,7 @@
 - **Active phase:** Phase 5 — submission-ready (PRD §27)
 - **Status:** Phases 0–4 done and live; Phase 5 docs done except the video link
 - **Next step:** add the demo video link to README + submission; Adesope submits on Encode
-- **Blocked by:** demo video (separate thread); deadline time unconfirmed
+- **Blocked by:** demo video (separate thread). Deadline: Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form
 
 ## 2. Phase tracker
 
@@ -85,7 +85,6 @@ Chain reads, anchoring and every signature are real (testnet). Purchases/transfe
 
 ## 8. Known issues and limitations
 
-- Exact deadline time not confirmed.
 - Two raw-byte anchor transactions were rejected by the registry (`InvalidMetadata` -7208) before the hex-text fix (PRD §16).
 - The wallet only lets a site use accounts connected to it; signing as a second account needs that account connected to the site.
 - The cloud build env reaches the MCP server but **not** the gRPC node (`grpc.testnet.concordium.com:20000`, proxy limitation). Account-key reads for signature checks can only be tested live on the deployed server (PRD §16).
