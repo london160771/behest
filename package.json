@@ -15,7 +15,8 @@
     "lint": "eslint . --max-warnings 0",
     "build": "vite build --config web/vite.config.js",
     "verify": "npm run lint && npm test && npm run build",
-    "gate0": "node scripts/gate0.js"
+    "gate0": "node scripts/gate0.js",
+    "dev:api": "node scripts/dev-api.js"
   },
   "dependencies": {
     "@concordium/web-sdk": "12.1.0",

@@ -15,6 +15,7 @@ export const CODES = {
   RATE_LIMITED: { retryable: true, nextAction: 'Wait and retry', status: 429 },
   BAD_REQUEST: { retryable: false, nextAction: 'Fix the request body', status: 400 },
   NOT_FOUND: { retryable: false, nextAction: 'Check the id', status: 404 },
+  STORE_UNAVAILABLE: { retryable: true, nextAction: 'Retry; check MONGODB_URI and Atlas network access', status: 503 },
 };
 
 export class BehestError extends Error {

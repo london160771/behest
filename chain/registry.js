@@ -43,5 +43,9 @@ export function createRegistry({ mcp, network }) {
     return typeof res.value_hex === 'string' ? res.value_hex.toLowerCase() : null;
   }
 
-  return { agentByToken, agentsByOwner, plumbing, anchoredMandateHash };
+  async function buildSetMandate(tokenId, hashHex, sender) {
+    return call('build_set_metadata', { token_id: String(tokenId), key: MANDATE_METADATA_KEY, value_hex: hashHex, sender });
+  }
+
+  return { agentByToken, agentsByOwner, plumbing, anchoredMandateHash, buildSetMandate };
 }

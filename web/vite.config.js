@@ -8,6 +8,6 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   root: here,
   plugins: [react()],
-  server: { fs: { allow: [path.join(here, '..')] } },
+  server: { fs: { allow: [path.join(here, '..')] }, proxy: { '/api': `http://localhost:${process.env.API_PORT || 3001}` } },
   build: { outDir: path.join(here, 'dist'), emptyOutDir: true },
 });

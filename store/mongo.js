@@ -1,4 +1,5 @@
 import { MongoClient } from 'mongodb';
+import { createMongoAuthStore, ensureAuthIndexes } from './mongoAuth.js';
 
 const DUPLICATE_KEY = 11000;
 const noId = { projection: { _id: 0 } };
@@ -24,6 +25,7 @@ export async function ensureIndexes(db) {
     db.collection('revocations').createIndex({ mandateHash: 1 }, { unique: true }),
     db.collection('receipts').createIndex({ id: 1 }, { unique: true }),
     db.collection('receipts').createIndex({ agentToken: 1, at: -1 }),
+    ensureAuthIndexes(db),
   ]);
 }
 
@@ -32,6 +34,7 @@ export function createMongoStore(db) {
 
   return {
     kind: 'mongo',
+    ...createMongoAuthStore(db, insertUnique),
     insertMandate: (rec) => insertUnique(c('mandates'), { spentCents: 0, ...rec }),
     getMandate: (agentToken, hash) => c('mandates').findOne({ agentToken, hash }, noId),
     latestMandate: (agentToken) => c('mandates').findOne({ agentToken }, { ...noId, sort: { createdAt: -1 } }),
@@ -57,6 +60,9 @@ export function createMongoStore(db) {
     },
     insertBehest: (rec) => insertUnique(c('behests'), rec),
     listBehests: (agentToken, status) => c('behests').find({ agentToken, ...(status ? { status } : {}) }, noId).sort({ createdAt: -1 }).toArray(),
+    async markDelivered(agentToken, nonces) {
+      await c('behests').updateMany({ agentToken, nonce: { $in: nonces }, status: 'queued' }, { $set: { status: 'delivered' } });
+    },
     async setBehestStatus(agentToken, nonce, status) {
       return (await c('behests').updateOne({ agentToken, nonce }, { $set: { status } })).matchedCount === 1;
     },
@@ -76,6 +82,9 @@ export async function connectMongoStore(uri, dbName) {
       await ensureIndexes(db);
       return { client, store: createMongoStore(db) };
     })();
+    cached.catch(() => {
+      cached = undefined;
+    });
   }
   return (await cached).store;
 }
