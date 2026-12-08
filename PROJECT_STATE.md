@@ -11,9 +11,9 @@
 ## 1. Right now
 
 - **Active phase:** Phase 5 — submission-ready (PRD §27)
-- **Status:** Phases 0–4 done and live; Phase 5 docs done except the video link
-- **Next step:** add the demo video link to README + submission; Adesope submits on Encode
-- **Blocked by:** demo video (separate thread). Deadline: Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form
+- **Status:** Phases 0–5 done and live; demo video https://youtu.be/F0D7Je2fIT4
+- **Next step:** Adesope submits on Encode
+- **Blocked by:** nothing. Deadline: Wed 9 Dec 2026, 23:59 Africa/Casablanca (UTC+0), per the Encode form
 
 ## 2. Phase tracker
 
@@ -24,7 +24,7 @@
 | 2 — API + deploy | Done; live at https://behest-two.vercel.app, `/api/health` ok | 2026-12-08 | see git log | Vercel + Atlas (done by Adesope) |
 | 3 — Owner dashboard (real wallet) | Done; owner signed in, signed 2 mandates, anchored one on chain, check-in, orders, revocations on the live deploy | 2026-12-08 | 4555e21, b3a136a | Adesope signed |
 | 4 — Demo agent, docs, lab, Judge Mode | Done; live Judge run 9/9 with recorded signatures | 2026-12-08 | f9d24f8 | |
-| 5 — README + submission text | Done except video link (`SUBMISSION.md`) | 2026-12-08 | see git log | Video |
+| 5 — README + submission text | Done (`SUBMISSION.md`, video https://youtu.be/F0D7Je2fIT4) | 2026-12-08 | see git log | Video recorded |
 | 6 — P1 extras | Not started | | | — |
 
 ## 3. Last verification

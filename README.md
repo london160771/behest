@@ -6,7 +6,7 @@ Behest is a command layer for AI agents. A verified human signs a mandate settin
 
 Anyone with a Concordium account and a registered agent can use it: the wallet is the login, and the chain says which agents you own.
 
-Live demo: [behest-two.vercel.app](https://behest-two.vercel.app) · Judge Mode: [/judge](https://behest-two.vercel.app/judge) · Demo video: [ ]
+Live demo: [behest-two.vercel.app](https://behest-two.vercel.app) · Judge Mode: [/judge](https://behest-two.vercel.app/judge) · Demo video: [youtu.be/F0D7Je2fIT4](https://youtu.be/F0D7Je2fIT4)
 
 > Built for the Concordium Trusted Agents Hackathon (Encode Club). Concordium **testnet** only.
 

@@ -71,7 +71,7 @@ Funding path: Concordium's grants programme.
 - Live: https://behest-two.vercel.app
 - Judge Mode: https://behest-two.vercel.app/judge
 - On chain (CCDScan): https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=67b5bee8741011e53644b780d0a9ccd9331f1c3e7dd55396f5df071bfc8858bc (Mandate B anchored on agent #1996)
-- Video: (add link)
+- Video: https://youtu.be/F0D7Je2fIT4
 
 ## Prior work
 
