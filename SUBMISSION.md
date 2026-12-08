@@ -52,6 +52,19 @@ Open https://behest-two.vercel.app/judge and press "Run the story and the attack
 - **Agent Registry MCP server:** every registry read (owner, active status, anchored mandate, agents by owner) and the `setMetadata` builder go through it.
 - **Agent Registry & badge:** the CIS-8004 registry is the root of authority (owner + on-chain mandate). Badge and Agent Card checks are built into the plumbing check and run for any agent that has an Agent Card. Demo agent #1996 has no card, so those two checks are skipped for it, and the UI says so.
 
+## From testnet to production
+
+The checks are already real and running on testnet. To reach production we need four things.
+
+- **Move to mainnet:** point the registry reads and the owner's anchor transaction at mainnet.
+- **Shared rate limits:** today they are kept in each server's memory. Production needs one shared store, plus monitoring.
+- **Real actions:** replace the simulated purchases with x402 payments that only settle when the order carries a valid behest.
+- **Easier integration:** ship a `behest_check` MCP tool, so any agent framework can call the check in one line.
+
+Two groups would use it. Agent owners sign in with their Concordium wallet, set a mandate, and give their agent a key. Services that sell to agents (data shops, APIs, merchants) would require a valid behest receipt before they serve an agent. They can verify that receipt publicly without learning who the owner is.
+
+Funding path: Concordium's grants programme.
+
 ## Links
 
 - Repo: https://github.com/london160771/behest
