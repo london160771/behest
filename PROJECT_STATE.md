@@ -20,7 +20,7 @@
 | Phase (PRD §27) | Status | Verified on | Commit | Manual step |
 |---|---|---|---|---|
 | 0 — Import + Gate 0 | Done | 2026-12-08 | see git log | none needed |
-| 1 — Core engine | Not started | | | — |
+| 1 — Core engine | Done | 2026-12-08 | see git log | — |
 | 2 — API + deploy | Not started | | | Vercel + MongoDB Atlas |
 | 3 — Owner dashboard (real wallet) | Not started | | | Adesope signs |
 | 4 — Demo agent, docs, lab, Judge Mode | Not started | | | — |
@@ -31,8 +31,8 @@
 
 | Check | Command | Result | Date |
 |---|---|---|---|
-| Full gate | `npm run verify` | pass (lint 0 warnings, 19 tests, build) | 2026-12-08 |
-| Tests | `npm test` | 19/19 pass | 2026-12-08 |
+| Full gate | `npm run verify` | pass (lint 0 warnings, 82 tests, build) | 2026-12-08 |
+| Tests | `npm test` | 82/82 pass | 2026-12-08 |
 | Live testnet | `npm run test:live` | 2/2 pass (one earlier run failed with upstream 429, see §8) | 2026-12-08 |
 | Gate 0 | `npm run gate0` | PASS → `evidence/gate0.json` | 2026-12-08 |
 | UI at 390px | screenshot | not run yet | |
@@ -44,6 +44,10 @@
 - `agents_by_owner` returns #1996 for its owner (indexer works on testnet).
 - `build_set_metadata` returns an unsigned `CIS-8004.setMetadata` payload for key `behest:mandate` (not sent).
 - Web shell from AgentGate builds (Home page, REAL TESTNET banner).
+- Core engine (tests, no network): canonical JSON + SHA-256, mandate/behest schemas (integer cents), mandate state machine, `decide()` with all §11 rules in order, receipts with hash.
+- Signatures: `@concordium/web-sdk` `signMessage` → `verifyMessageSignature` round-trip with generated keys; tampered bytes and wrong account fail (`test/signatures.test.js`).
+- Check service (`api/_lib/check.js`): seeded scenario gives ALLOW + the 8 lab codes in order; 3 concurrent same-nonce checks → exactly 1 ALLOW; concurrent behests cannot overspend; one receipt per check (`test/check.test.js`).
+- Stores: in-memory and MongoDB with the same contract (Mongo contract runs in `test:live` when `MONGODB_URI` is set; not run yet).
 
 ## 5. Real vs mocked right now
 
@@ -89,6 +93,7 @@ Only chain reads exist: real MCP calls to testnet. Nothing mocked yet. See `REAL
 
 ## 10. Build log
 
+- **2026-12-08** — Phase 1 done: core engine, signatures, stores, check service; 82 tests.
 - **2026-12-08** — Phase 0 done: AgentGate web shell imported, MCP client + registry adapter, Gate 0 PASS, PRD §16 updated with evidence.
 - **2026-12-08** — PRD updated: multi-user product (wallet sign-in, my agents from chain, agent keys, inbox, public receipt verify)
 - **2026-12-08** — docs created (PRD, CLAUDE, PROJECT_STATE, ROADMAP, REAL_VS_MOCKED, README)

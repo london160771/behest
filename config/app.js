@@ -14,3 +14,7 @@ export function appConfig(env = process.env) {
     grpcPort: Number(env.CONCORDIUM_GRPC_PORT || GRPC_PORT_DEFAULT),
   };
 }
+export const BEHEST_MAX_AGE_MS = 10 * 60 * 1000;
+export const CLOCK_SKEW_MS = 60 * 1000;
+export const MAX_LIST_ITEMS = 50;
+export const MAX_TEXT_LENGTH = 200;

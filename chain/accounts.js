@@ -15,11 +15,24 @@ export function keysSummary(info) {
   };
 }
 
+function missingAccount(message) {
+  const err = new BehestError('CHAIN_UNREACHABLE', message);
+  err.accountMissing = true;
+  return err;
+}
+
 export function createAccountReader(client) {
   return async function accountInfo(account) {
+    let address;
     try {
-      return await client.getAccountInfo(AccountAddress.fromBase58(account));
+      address = AccountAddress.fromBase58(account);
     } catch (e) {
+      throw missingAccount(`Not a Concordium account address: ${e.message}`);
+    }
+    try {
+      return await client.getAccountInfo(address);
+    } catch (e) {
+      if (e.code === 'NOT_FOUND') throw missingAccount(`Account not found on chain: ${account}`);
       throw new BehestError('CHAIN_UNREACHABLE', `Concordium node getAccountInfo failed: ${e.message}`);
     }
   };

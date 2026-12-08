@@ -353,6 +353,10 @@ No extra MVP endpoints beyond this table.
 | 2026-12-08 | `agentToken` = the CIS-2 token address (e.g. `JyP9XjiAjs7LUwa5EUQRn`) | `agent_by_token_address` resolves it to token id + owner in one call |
 | 2026-12-08 | Account keys via gRPC node on the server; not testable from the cloud env | Gate 0: gRPC `ECONNRESET` through the session proxy; wallet-proxy has no keys endpoint |
 | 2026-12-08 | One root `package.json`, Vite root `web/`, Vercel functions in `api/`, tests with vitest | One install, one deploy |
+| 2026-12-08 | Used nonces live in their own `usedNonces` collection (unique index on `nonce`); `behests` stays the inbox | A behest can reach the check without passing through the inbox; the unique insert is the atomic replay guard |
+| 2026-12-08 | Total-cap spend is a conditional atomic update (`spentCents <= cap - amount`) on the mandate | Two concurrent in-cap behests cannot overspend (test) |
+| 2026-12-08 | Signed messages are the canonical JSON string of the body; verified with web-sdk `verifyMessageSignature` | Same digest the Browser Wallet `signMessage` uses (account address + 8 zero bytes + message) |
+| 2026-12-08 | A signer account that does not exist on chain → `BAD_SIGNATURE` (its keys cannot verify anything). Lab attack 3 (`WRONG_SIGNER`) therefore needs a second real testnet account to sign | web-sdk needs the signer's on-chain keys |
 
 ---
 
@@ -385,7 +389,7 @@ Fallback is only for infrastructure failure and is never silently swapped in.
 | 7 | Valid behest after revocation | `MANDATE_REVOKED` |
 | 8 | Valid behest after check-in window passed | `OWNER_SILENT` |
 
-Attacks 3 needs a second signer: use a fresh key generated in the test (it is not the owner, which is the point).
+Attack 3 needs a second signer. In unit tests: a freshly generated key with a fake account record. Live (Judge Mode): a second real testnet account signs, because a key with no on-chain account can only give `BAD_SIGNATURE` (§16).
 
 ---
 

@@ -9,7 +9,7 @@ Stated plainly. The UI banner always shows **`REAL TESTNET`**. Simulated parts c
 | Agent #1996 lookups (owner, active, badge, card, metadata) | Real — Concordium testnet | `evidence/gate0.json`, `test/live/registry.live.test.js` |
 | Mandate hash on-chain (`behest:mandate`) | Real, or fallback B (off-chain signed mandate) — see PRD §16 | [tx hash] |
 | Owner signatures (mandate, behests, check-ins, revocation) | Real — Adesope's testnet account | [signer address + recorded signature] |
-| Signature verification | Real — live, against on-chain account keys | [test name] |
+| Signature verification | Real — live, against on-chain account keys | `test/signatures.test.js` (generated keys); live owner check pending Phase 3 |
 | Judge Mode | Real recorded signatures, verified live on every run | [ ] |
 | Wrong-signer attack | Real signature from a freshly generated test key (not the owner — that is the point) | [ ] |
 | The purchase / transfer the agent performs | **Simulated** — no money moves | UI tag |
