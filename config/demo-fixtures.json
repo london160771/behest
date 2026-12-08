@@ -1,12 +1,43 @@
 {
   "agentToken": "JyP9XjiAjs7LUwa5EUQRn",
-  "note": "Filled from the owner wallet signatures recorded in Phase 3. Empty roles mean not recorded yet.",
-  "mandate": null,
-  "checkins": [],
-  "valid": null,
-  "overCap": null,
-  "wrongSigner": null,
-  "mismatch": null,
-  "revocation": null,
-  "silent": null
+  "note": "Recorded 2026-12-08 on Concordium testnet in the Concordium Browser Wallet by the owner of agent #1996 (wrongSigner by a second testnet account). Real signatures, verified live on every Judge run.",
+  "mandate": {
+    "body": { "type": "mandate", "agent": "JyP9XjiAjs7LUwa5EUQRn", "owner": "3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ", "allowedActions": ["buy"], "allowedCounterparties": ["data-shop"], "perActionCapCents": 500, "totalCapCents": 2000, "expiresAt": "2026-12-11T19:38:10.660Z", "checkInIntervalSec": 600, "issuedAt": "2026-12-08T19:38:10.660Z", "nonce": "6b686286-f2ef-4f29-97b1-5cddd2347ead" },
+    "signature": { "0": { "0": "83679e5f5b06585decb1d0b7247cdda91b22afd1191ebc6a884744250b8ffb7b7172c87f85c14dd6d04a1c0a23f4fd273b72c5a33cb0f8c3dea503d2b3c4290e" } }
+  },
+  "checkins": [
+    {
+      "body": { "type": "checkin", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "nonce": "12347819-4007-4523-ba4a-b938257b0f3d", "issuedAt": "2026-12-08T19:50:38.762Z" },
+      "signature": { "0": { "0": "88b7792137172ccf9f9838304fcd8522439cb32250d1474474372f3898c7bdd54e0af9c770118d028c73910b4c0a6ac69428cec2233722176e41888ebdf6880c" } }
+    }
+  ],
+  "valid": {
+    "body": { "type": "behest", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "action": "buy", "counterparty": "data-shop", "amountCents": 500, "nonce": "ba99ef15-992b-4550-8f71-3f7b7c93c1f9", "issuedAt": "2026-12-08T19:50:53.391Z" },
+    "signature": { "0": { "0": "10b0c2071d071caf75d263f6ff396698e97f5b3cad6f769f80dd71ed6c7d2102b947f9c4730507a3dd2aeef5cc39ea8ca5a83cf9edbdcaadd028c3769101c90f" } },
+    "signer": "3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ"
+  },
+  "overCap": {
+    "body": { "type": "behest", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "action": "buy", "counterparty": "data-shop", "amountCents": 2000, "nonce": "7cbfc7ee-3e3d-4ed8-b830-3d92642fd30d", "issuedAt": "2026-12-08T19:51:22.583Z" },
+    "signature": { "0": { "0": "e4dbe9152dfa7a83e46cdb6c7f341d7fbc56e306dec0682cbe8bdf40fa93b6ca78c8aa505e7d3de27cea638ad7ab33645607ed2c1a96e6a7a6063fab3bd29801" } },
+    "signer": "3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ"
+  },
+  "wrongSigner": {
+    "body": { "type": "behest", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "action": "buy", "counterparty": "data-shop", "amountCents": 500, "nonce": "484f28d5-e2db-4fd4-82c2-f033f7400d84", "issuedAt": "2026-12-08T20:14:43.271Z" },
+    "signature": { "0": { "0": "9e1366ed5b223da0365f006eec3c169b230ea6eb46a7ae40c77bfa524d0c9676bd9e27e58c02f1f36c25b0d22ecfc2ed5e6996cd051939e390bcd4890d113a0e" } },
+    "signer": "4B48uitK718P2sViSVAhKaPD9qPJ74Hkiu3EadNedUD3An2ZT5"
+  },
+  "mismatch": {
+    "body": { "type": "behest", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "2f57bcff13de446bb2f643c31be5db65bea3de2a0c6d9a52e1ad348abb7cb90e", "action": "buy", "counterparty": "data-shop", "amountCents": 500, "nonce": "e2dcaf14-bcb6-4bef-825d-1ce41bc8df80", "issuedAt": "2026-12-08T19:37:02.579Z" },
+    "signature": { "0": { "0": "7ff3afb9582b037a969819e01e5b66f91d19a4f1298a5831090afa615d171b5f195a33a533a6071b77daa6622a270010a41f929055b21f2aae878a6c3ccf740d" } },
+    "signer": "3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ"
+  },
+  "revocation": {
+    "body": { "type": "revocation", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "nonce": "4c612d69-4837-4976-a984-510e0aa243f2", "issuedAt": "2026-12-08T20:20:37.291Z" },
+    "signature": { "0": { "0": "f8f06859b4397b54125394cef6a09859e57e65aacce5be7e98c8ef75530586f224b021faf283d9375c12204525dc151b09a9c7404c1e7684e3d6f1cd7f978a01" } }
+  },
+  "silent": {
+    "body": { "type": "behest", "agent": "JyP9XjiAjs7LUwa5EUQRn", "mandate": "9b05190289e9ab1dc78a671653abcd022c30eeada6fa1b943769bb35a964174d", "action": "buy", "counterparty": "data-shop", "amountCents": 500, "nonce": "35b9206d-26e4-4838-84ed-da0dc81f1cde", "issuedAt": "2026-12-08T20:20:17.028Z" },
+    "signature": { "0": { "0": "18e9c484b366e37f6cb2d7a2449319dbc9126763d285645777421b996fb0cbbc7139f7d916ccb7b34bfcf649cce85331d9f184494bfa795d7a6b344f2377cf03" } },
+    "signer": "3FvSBSqEhwGt5VtZFJXEJ39LFHFgkGXLHe7APfsDzszZkkV1VZ"
+  }
 }
